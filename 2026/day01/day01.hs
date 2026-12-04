@@ -1,19 +1,27 @@
+import AoC.Util (printAnswer, readInput)
 import Data.List
-import qualified Data.List.NonEmpty as NE
+import Data.List.NonEmpty qualified as NE
 import Data.Ord
 
-parseInput fileName =
-  (map read . lines)
-    <$> readFile fileName ::
-    IO [Int]
+groupDuplicates :: [Int] -> [NE.NonEmpty Int]
+groupDuplicates input =
+  NE.group (sort input)
+
+takeFromGroups :: Int -> [NE.NonEmpty Int] -> [Int]
+takeFromGroups count =
+  map NE.head . take count
+
+threeIdsGivenSortOrder :: (NE.NonEmpty Int -> NE.NonEmpty Int -> Ordering) -> [Int] -> [Int]
+threeIdsGivenSortOrder cmp input =
+  takeFromGroups 3 (sortBy cmp (groupDuplicates input))
 
 threeMostCommon :: [Int] -> [Int]
-threeMostCommon input =
-  map NE.head (take 3 (sortOn (Down . length) (NE.group (sort input))))
+threeMostCommon =
+  threeIdsGivenSortOrder (flip (comparing length))
 
 threeLeastCommon :: [Int] -> [Int]
-threeLeastCommon input =
-  map NE.head (take 3 (sortOn length (NE.group (sort input))))
+threeLeastCommon =
+  threeIdsGivenSortOrder (comparing length)
 
 partOne :: [Int] -> Int
 partOne input =
@@ -25,6 +33,6 @@ partTwo input =
 
 main :: IO ()
 main = do
-  input <- parseInput "input.txt"
-  print ("Part One: " ++ show (partOne input))
-  print ("Part Two: " ++ show (partTwo input))
+  input <- readInput "input.txt" :: IO [Int]
+  printAnswer "Part One: " (partOne input)
+  printAnswer "Part Two: " (partTwo input)

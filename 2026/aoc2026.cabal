@@ -1,0 +1,20 @@
+cabal-version: 3.0
+name: aoc2026
+version: 0.1.0.0
+build-type: Simple
+
+common warnings
+  ghc-options: -Wall
+  default-language: GHC2021
+
+library
+  import: warnings
+  exposed-modules: AoC.Util
+  hs-source-dirs: lib
+  build-depends: base, containers
+
+executable day01
+  import: warnings
+  main-is: day01.hs
+  hs-source-dirs: day01
+  build-depends: base, aoc2026

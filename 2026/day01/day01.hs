@@ -1,4 +1,4 @@
-import AoC.Util (printAnswer, readInput)
+import AoC.Util (inputPath, printAnswer, readInputPerLine)
 import Data.List
 import Data.List.NonEmpty qualified as NE
 import Data.Ord
@@ -33,6 +33,7 @@ partTwo input =
 
 main :: IO ()
 main = do
-  input <- readInput "input.txt" :: IO [Int]
+  path <- inputPath
+  input <- readInputPerLine inputPath :: IO [Int]
   printAnswer "Part One: " (partOne input)
   printAnswer "Part Two: " (partTwo input)

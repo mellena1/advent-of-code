@@ -24,3 +24,9 @@ executable day02
   main-is: day02.hs
   hs-source-dirs: day02
   build-depends: base, aoc2026
+
+executable day03
+  import: warnings
+  main-is: day03.hs
+  hs-source-dirs: day03
+  build-depends: base, aoc2026
